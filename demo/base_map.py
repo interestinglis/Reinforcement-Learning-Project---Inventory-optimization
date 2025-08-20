@@ -6,12 +6,12 @@ class BaseMap():
         self.width = width
         self.height = height
         self.image_dict = {
-        'background' : pygame.image.load('../images/custom_map.png').convert_alpha(),
-        'dc' : pygame.image.load('../images/dc-icon5.png').convert_alpha(),
-        'plane' : pygame.image.load('../images/plane-icon.png').convert_alpha(),
-        'truck' : pygame.image.load('../images/truck-icon.png').convert_alpha(),
-        'ship' : pygame.image.load('../images/ship-icon.png').convert_alpha(),
-        'train' : pygame.image.load('../images/train-icon.png').convert_alpha()
+        'background' : pygame.image.load('images/custom_map.png').convert_alpha(),
+        'dc' : pygame.image.load('images/dc-icon5.png').convert_alpha(),
+        'plane' : pygame.image.load('images/plane-icon.png').convert_alpha(),
+        'truck' : pygame.image.load('images/truck-icon.png').convert_alpha(),
+        'ship' : pygame.image.load('images/ship-icon.png').convert_alpha(),
+        'train' : pygame.image.load('images/train-icon.png').convert_alpha()
         }        
         self.dc_dict = {
         'Supplier' : DisplayObject(self.image_dict['dc'], (1560, 225)).resize(45,45),

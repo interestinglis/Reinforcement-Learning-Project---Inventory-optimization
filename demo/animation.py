@@ -1,6 +1,7 @@
 import torch
 import sys
-sys.path.append('../')
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from envs.reg_dist_center import RegDistCenter
 from common.models import ModelA2C
 from demo.transit_routes import TransitManager
@@ -13,10 +14,10 @@ def main():
     WIN_HEIGHT = 735
     FPS = 30
     SECONDS_PER_ACTION = 1
-    REG_MODEL_PATH = "../saves/best/best_+2178.800_4720000.dat"
-    DC_MODEL_PATH = "../saves/best/best_+1977.900_3692000.dat" 
-    INVT_PATH = "../data/starting_invt_brake_pads.csv"
-    ORDER_PATH = "../data/incoming_orders.csv" 
+    REG_MODEL_PATH = "saves/best/best_+2178.800_4720000.dat"
+    DC_MODEL_PATH = "saves/best/best_+1977.900_3692000.dat" 
+    INVT_PATH = "data/starting_invt_brake_pads.csv"
+    ORDER_PATH = "data/incoming_orders.csv" 
     ENV_NAME = "New York"
     action_duration = FPS * SECONDS_PER_ACTION
        

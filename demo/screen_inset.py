@@ -89,7 +89,7 @@ class ScreenInset():
         canvas.draw()
         renderer = canvas.get_renderer()
     
-        raw_data = renderer.tostring_rgb()
+        raw_data = renderer.buffer_rgba()
         size = canvas.get_width_height()
         
-        return pygame.image.fromstring(raw_data, size, "RGB")
+        return pygame.image.frombuffer(raw_data, size, "RGBA")

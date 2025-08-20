@@ -46,7 +46,7 @@ def generate_orders(example_filepath):
                 multiply_factor = ((int(row[0]) % 4) + 1) * .2
                 lower_bound = round(int(row[4]) * (1 - multiply_factor), 0)
                 higher_bound = round(int(row[4]) * (1 + multiply_factor), 0)
-                row[4] = random.randrange(lower_bound, higher_bound)
+                row[4] = random.randrange(int(lower_bound), int(higher_bound))
                 row[0] = counter
                 counter += 1
                 new_orders.append(row)

@@ -1,6 +1,6 @@
-tensorflow==1.14.0
-gym==0.10.4
-pygame==1.9.6
-torch==1.2.0
-tensorboard==1.14.0
-ptan==0.3
+gymnasium==0.29.1
+pygame==2.5.2
+torch==2.3.1
+torchvision
+tensorboard==2.16.2
+numpy

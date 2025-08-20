@@ -1,4 +1,3 @@
-import ptan
 import numpy as np
 
 import torch
@@ -32,13 +31,13 @@ class ModelA2C(nn.Module):
         return self.mu(base_out), self.var(base_out), self.value(base_out)
     
     
-class AgentA2C(ptan.agent.BaseAgent):
+class AgentA2C:
     def __init__(self, net, device="cpu"):
         self.net = net
         self.device = device
 
     def __call__(self, states, agent_states):
-        states_v = ptan.agent.float32_preprocessor(states).to(self.device)
+        states_v = torch.FloatTensor(states).to(self.device)
 
         mu_v, var_v, _ = self.net(states_v)
         mu = mu_v.data.cpu().numpy()
@@ -113,7 +112,7 @@ class D4PGCritic(nn.Module):
         return res.unsqueeze(dim=-1)
 
 
-class AgentDDPG(ptan.agent.BaseAgent):
+class AgentDDPG:
     """
     Agent implementing Orstein-Uhlenbeck exploration process
     """
@@ -130,7 +129,7 @@ class AgentDDPG(ptan.agent.BaseAgent):
         return None
 
     def __call__(self, states, agent_states):
-        states_v = ptan.agent.float32_preprocessor(states).to(self.device)
+        states_v = torch.FloatTensor(states).to(self.device)
         mu_v = self.net(states_v)
         actions = mu_v.data.cpu().numpy()
 
@@ -151,7 +150,7 @@ class AgentDDPG(ptan.agent.BaseAgent):
         return actions, new_a_states
 
 
-class AgentD4PG(ptan.agent.BaseAgent):
+class AgentD4PG:
     """
     Agent implementing noisy agent
     """
@@ -161,7 +160,7 @@ class AgentD4PG(ptan.agent.BaseAgent):
         self.epsilon = epsilon
 
     def __call__(self, states, agent_states):
-        states_v = ptan.agent.float32_preprocessor(states).to(self.device)
+        states_v = torch.FloatTensor(states).to(self.device)
         mu_v = self.net(states_v)
         actions = mu_v.data.cpu().numpy()
         actions += self.epsilon * np.random.normal(size=actions.shape)

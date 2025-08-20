@@ -1,5 +1,6 @@
 import sys
-sys.path.append('../')
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from envs.dist_center import DistCenter
 from envs.reg_dist_center import RegDistCenter
 import warnings
@@ -10,16 +11,16 @@ from common.utils import test_net
 warnings.filterwarnings("ignore", category=UserWarning)
                                       
 test_env_dict = {
-                 "reg_dist_center" : {"env" : RegDistCenter(dc_model_path = "../saves/best/best_+1977.900_3692000.dat",
+                 "reg_dist_center" : {"env" : RegDistCenter(dc_model_path = "saves/best/best_+1977.900_3692000.dat",
                                                             name = "New York", 
-                                                            invt_path = "../data/starting_invt_brake_pads.csv", 
-                                                            order_path = "../data/incoming_orders.csv"),  
-                                      "model" : "../saves/best/best_+2178.800_4720000.dat"}, 
+                                                            invt_path = "data/starting_invt_brake_pads.csv", 
+                                                            order_path = "data/incoming_orders.csv"),  
+                                      "model" : "saves/best/best_+2178.800_4720000.dat"}, 
                                
                  "dist_center" :  {"env" : DistCenter(name = "Charlotte", 
-                                                      invt_path = "../data/starting_invt_brake_pads.csv", 
-                                                      order_path = "../data/incoming_orders.csv"),
-                                   "model" : "../saves/best/best_+1977.900_3692000.dat"}  
+                                                      invt_path = "data/starting_invt_brake_pads.csv", 
+                                                      order_path = "data/incoming_orders.csv"),
+                                   "model" : "saves/best/best_+1977.900_3692000.dat"}  
                 }
 
 test_type = 'reg_dist_center'

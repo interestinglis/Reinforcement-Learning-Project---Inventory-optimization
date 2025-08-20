@@ -1,5 +1,4 @@
 import torch
-import ptan
 import numpy as np
 import random
 import sys
@@ -29,7 +28,7 @@ class RegDistCenter(DistCenter):
     def reset(self):
         self.__init__(self.generated_orders, self.dc_model_path, self.name, self.invt_path, self.order_path)
             
-        return self.observation()
+        return self.observation(), {}
         
     def update_incoming_order_queue(self):
         latest_order = self.generate_dc_orders()
@@ -73,13 +72,13 @@ class RegDistCenter(DistCenter):
         return total_orders
               
     def retrieve_actions(self, env, net, obs):
-        obs_v = ptan.agent.float32_preprocessor([obs]).to("cpu")
+        obs_v = torch.FloatTensor([obs]).to("cpu")
         mu_v, var_v, _ = net(obs_v)
         mu = mu_v.data.cpu().numpy()
         sigma = torch.sqrt(var_v).data.cpu().numpy()
         action = np.random.normal(mu, sigma)
         action = np.clip(action, 0, 1)
-        obs, _, _, _ = env.step(action[0])
+        obs, _, _, _, _ = env.step(action[0])
           
         return action, obs
      

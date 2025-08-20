@@ -1,4 +1,3 @@
-import ptan
 import torch
 import numpy as np
 from screen_display import DisplayObject
@@ -10,17 +9,17 @@ class TransitManager():
         self.dc_dict = base_map.dc_dict
         self.image_dict = base_map.image_dict
         self.fps = fps
-        self.obs = env.reset()
+        self.obs, _ = env.reset()
         self.curr_routes = {}
         
     def gather_reg_actions(self):
-        obs_v = ptan.agent.float32_preprocessor([self.obs]).to('cpu')
+        obs_v = torch.FloatTensor([self.obs]).to('cpu')
         mu_v, var_v, _ = self.net(obs_v)
         mu = mu_v.data.cpu().numpy()
         sigma = torch.sqrt(var_v).data.cpu().numpy()
         action = np.random.normal(mu, sigma)
         action = np.clip(action, 0, 1)
-        obs, _, _, _ = self.env.step(action[0])
+        obs, _, _, _, _ = self.env.step(action[0])
         
         return action, obs 
            
